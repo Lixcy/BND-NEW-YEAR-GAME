@@ -1,0 +1,8 @@
+   * text=auto
+   *.data binary
+   *.wasm binary
+   *.br binary
+   *.gz binary
+   *.js text
+   *.css text
+   *.html text
