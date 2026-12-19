@@ -1,0 +1,8 @@
+   /*
+     Cache-Control: public, max-age=3600
+   /*.br
+     Content-Encoding: br
+   /*.gz
+     Content-Encoding: gzip
+   /*.wasm
+     Content-Type: application/wasm
