@@ -1,62 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-us">
   <head>
-  <style>
-    body {
-        margin: 0;
-        padding: 0;
-        background: #0a0a13; /* Цвет фона за пределами игры */
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        overflow: hidden;
-    }
-
-    #unity-container {
-        position: relative;
-        width: 100vw;
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    #unity-canvas {
-        /* Фиксируем соотношение сторон 9:16 */
-        max-width: 100%;
-        max-height: 100%;
-        aspect-ratio: 9 / 16;
-        
-        /* Если aspect-ratio не поддерживается, используем fallback */
-        width: auto;
-        height: auto;
-    }
-
-    /* Fallback для старых браузеров */
-    @supports not (aspect-ratio: 9 / 16) {
-        #unity-canvas {
-            width: 56.25vh; /* 9/16 = 0.5625 */
-            height: 100vh;
-        }
-    }
-
-    /* Адаптация для очень широких экранов */
-    @media (min-aspect-ratio: 9/16) {
-        #unity-canvas {
-            width: 56.25vh;
-            height: 100vh;
-        }
-    }
-
-    /* Адаптация для очень высоких экранов */
-    @media (max-aspect-ratio: 9/16) {
-        #unity-canvas {
-            width: 100vw;
-            height: 177.78vw; /* 16/9 = 1.7778 */
-        }
-    }
-</style>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity WebGL Player | NewYearBND</title>
@@ -183,5 +127,45 @@
       document.body.appendChild(script);
 
     </script>
+    <script>
+    function resizeCanvas() {
+        const canvas = document.getElementById('unity-canvas');
+        const container = document.getElementById('unity-container');
+        
+        // Соотношение сторон игры
+        const targetAspect = 9 / 16;
+        
+        // Текущее соотношение окна
+        const windowAspect = window.innerWidth / window.innerHeight;
+        
+        let width, height;
+        
+        if (windowAspect > targetAspect) {
+            // Окно шире, чем 9:16 — ограничиваем по высоте
+            height = window.innerHeight;
+            width = height * targetAspect;
+        } else {
+            // Окно уже, чем 9:16 — ограничиваем по ширине
+            width = window.innerWidth;
+            height = width / targetAspect;
+        }
+        
+        // Устанавливаем размер canvas
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        
+        // Центрируем
+        canvas.style.position = 'absolute';
+        canvas.style.left = (window.innerWidth - width) / 2 + 'px';
+        canvas.style.top = (window.innerHeight - height) / 2 + 'px';
+    }
+
+    // Вызываем при загрузке и при изменении размера окна
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', resizeCanvas);
+    
+    // Вызываем сразу
+    resizeCanvas();
+</script>
   </body>
 </html>
